@@ -43,7 +43,21 @@ The percentages describe controlled loads in the game. Real excavator performanc
 - **Windows** — Launched the extracted x64 download with Wine and Vulkan through MoltenVK on Apple silicon. The compatibility layer reported an unsupported unused URP decal-clear shader and a presentation timeout. The game initialized. Native Windows, Direct3D drivers and a broad range of GPUs still need testing.
 - **Linux** — Launched the extracted x64 tarball on Debian in a virtual machine with x86 translation and software rendering. Captured the title and opening river shift. This is a functional smoke test.
 - **Android** — Verified the APK signature. On an ARM64 Android API 36 emulator, finished an opening week, bought and drove the ATV, installed the updated package over it and resumed in week two. Performance on physical devices remains unmeasured.
-- **iOS** — Compiled both SDKs from the Unity exports. Rebuilt the device app and Simulator app from the extracted player-only Xcode project and compared their complete Data folders with the original builds. Ran the simulator package with an iPhone 17 Pro simulator and exercised the depot, inspection bay, workshop, crew board, map, ledger and settings with touch input. The device build is unsigned. No physical iPhone or iPad test was performed.
-- **Web** — Exercised a Chromium player with keyboard, mouse and emulated touch. Checked a weekly weigh-in, browsing and rotating equipment, manual washing, the plant valve and a career backup transfer. The marketing site was tested at 14 viewport sizes, including keyboard navigation, all equipment entries, all photographs, trailer playback and the caption track.
+- **iOS** — Compiled both SDKs from the Unity exports. Rebuilt the device app and Simulator app from the extracted player-only Xcode project and compared their complete Data folders with the original builds. Ran the simulator package on an iPhone 17 Pro simulator and exercised the depot, inspection bay, workshop, crew board, map, ledger and settings with touch input. Repeated the depot, crew, map, shift log and hand pan checks in landscape on iPhone 13 mini and iPad (A16) simulators. The device build is unsigned. No physical iPhone or iPad test was performed.
+- **Web** — Exercised the public player with a keyboard, mouse and emulated touch. Checked a weekly weigh-in, browsing and rotating equipment, manual washing, the plant valve and a career backup transfer. The marketing site was tested at 14 viewport sizes, including keyboard navigation, all equipment entries, all photographs, trailer playback and the caption track.
 
-All eight download files were checked against the SHA-256 manifest. The packaging test opens all player archives, checks the expected executable or Xcode project, compares the included notices and validates the WebAssembly and data headers. This version is a preview built with a beta editor.
+## Public browser and download tests
+
+[The browser test](../Tools/Web/career.cjs) started a career on the [public site](https://nearbycoder.github.io/silt-and-steel/play/), panned for gold and reloaded the page. It verified progress and a zero bank balance before the weekly weigh-in. After exporting the first slot and loading the file into the second slot, both exports matched byte for byte.
+
+| Browser | Environment | Reload and transfer |
+| --- | --- | --- |
+| Chrome 159.0.8154.112 | macOS | Passed |
+| WebKit 27.2 | macOS, Playwright | Passed |
+| Firefox 162.0.1 | Debian 13 virtual machine, Xvfb and Mesa | Passed |
+
+In Safari on the iPhone 17 Pro simulator, the portrait prompt cleared on rotation. The player washed by hand and used assisted panning, weighed 1.46 g at the end of day seven and banked $128.47. After buying the $79 Trail 250 and reloading, the save resumed in week two with $49.47 and the ATV. Steering, headlights and the map worked with touch controls.
+
+[The delivery check](../Tools/Web/published.mjs) read all 118 public site files and all nine release files without a GitHub login. The site content matched the checkout. The release manifest matched GitHub’s digest and all eight downloads matched the manifest. A second pass verified HTTP byte ranges on the large files.
+
+The local packaging test opens all player archives, checks the expected executable or Xcode project, compares the included notices and validates the WebAssembly and data headers. This version is a preview built with a beta editor.

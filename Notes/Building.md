@@ -93,6 +93,22 @@ Results are in `Builds/Trials`. A new directory is created for every invocation.
 
 The runner checks a save before each settlement, attempts a second sale, compares both payout calculations and checks the final career export. The CSV columns record week, cumulative shift time, elapsed time, certified cuts, equipment and roster indices, cumulative passes, weekly washed volume in m³, gold in grams, net income and end-of-week cash.
 
+### Test the public site
+
+Run `node Tools/Web/published.mjs` from a checkout of the deployed site. This compares the public release against its checksum manifest, walks the published site files, and requests the first 4 KiB of large downloads to check range support, bytes and total lengths. With `--full`, it streams and hashes every byte, including the native downloads and both films. Allow about 1.5 GB for the full pass. Neither mode uses a GitHub login.
+
+The browser test uses Playwright in a temporary profile and writes the test career and screenshots under `Builds/Trials`. It opens the public game, starts panning, checks the shift after a reload, exports the career, restores into slot two and compares both files. It uses a fixed 1360 × 765 canvas. The browser needs working WebGL 2 support.
+
+```sh
+npm install --no-save --no-package-lock playwright-core@1.66.1
+node node_modules/playwright-core/cli.js install chromium webkit firefox
+node Tools/Web/career.cjs chromium
+node Tools/Web/career.cjs webkit
+node Tools/Web/career.cjs firefox
+```
+
+Pass the player URL as a second argument to test another deployment of this game. Set `SILT_BROWSER` to use a specific executable, or `SILT_HEADED=1` to show the test browser. An isolated Linux environment with Xvfb and Mesa can run the Firefox test when the host lacks a suitable browser profile.
+
 ## Package downloads
 
 On the macOS build host, place the verified 1080p film at `Builds/Release/Silt-and-Steel-Trailer-1080p.mp4`, then run the following commands after generating all targets.

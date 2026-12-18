@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { appleProject } from './apple-project.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const folder=path.join(root,'Builds');
 const destination=path.resolve(process.env.SILT_RELEASE || path.join(folder,'Release'));
@@ -62,10 +63,9 @@ function one(key){
     }
     if(key==='android')fs.copyFileSync(path.join(builds,'Android','SiltAndSteel.apk'),out);
     if(key==='xcode'){
-      const src=path.join(builds,'iOS');
-      verify(src);
-      fs.accessSync(path.join(src,'Unity-iPhone.xcodeproj','project.pbxproj'));
-      zip(src,out);
+      const project=path.join(tmp,'iOS');
+      appleProject(builds,native,project);
+      zip(project,out);
     }
     if(key==='device'||key==='sim'){
       const sdk=key==='device'?'iphoneos':'iphonesimulator';

@@ -45,6 +45,15 @@ Tools/apple.sh sim
 
 The two commands compile the corresponding Unity exports into separate `Builds/Native` directories with signing disabled. The **device** output needs a provisioning profile and signature before it can go on an iPhone or iPad. Use [the installation guide](Playing.md) for a development device. The **sim** output targets Apple silicon Simulator.
 
+The smaller [player project](../Tools/apple-project.mjs) in the Xcode download can be built for both devices and Apple silicon Simulator. It includes the precompiled Unity framework for each SDK. Xcode selects the correct binaries and data via `PLATFORM_NAME` and assembles the game using standard resource and framework build phases. No editor, IL2CPP toolchain or script phase is needed to launch or sign the packaged player. To change C# or content, rebuild the two original Unity exports and native products first.
+
+```sh
+node Tools/apple-project.mjs Builds Builds/Native Builds/Preview/iOS
+open Builds/Preview/iOS/Unity-iPhone.xcodeproj
+```
+
+Use a new output directory. The packager checks which data files are identical before sharing them. It keeps separate copies of the engine, startup configuration and SDK-specific metadata.
+
 ### Browser player
 
 The web build stages each WAV as losslessly packed PCM for [the browser audio path](../Tools/Web/pcm.mjs). Other platforms keep Unity’s native audio import. The build corrects one touch callback in [the 7000.0.0b2 web framework](../Tools/Web/touch.mjs) and checks that the modified payload decompresses. When upgrading the editor, retest touch controls and audio on the new framework.

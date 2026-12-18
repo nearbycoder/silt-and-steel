@@ -1,6 +1,6 @@
 # Verification record for version 0.9.0
 
-The campaign tests are automated. They describe the simulation, not a measured median playtime for human players. The [build guide](Building.md) gives the commands for repeating the tests.
+The campaign tests are automated. A typical playtime for human players has yet to be measured. The [build guide](Building.md) gives the commands for repeating the tests.
 
 ## Weekly clock
 
@@ -33,6 +33,8 @@ node Tools/trial.mjs check Notes/Trials/Desktop.csv Notes/Trials/Portable.csv
 | Audio | The C# web decoder reproduced all 12,187,241 PCM samples from 37 sounds. |
 | Film | Baku verified both masters at 1,440 frames, 24 fps, zero black frames and zero audio lag samples. The mix measured −16.05 LUFS integrated and −2.18 dBTP. |
 
+The clean build repeated the full-detail tour in 539 seconds of elapsed test time. It completed all 64 weeks in 45,115 active seconds. In that run the total recovered was 718,519.400 g, compared with 717,526.880 g in the first full-detail test. Physical load delivery can vary a little between runs. Timing, the seven-day payout gate and save checks are independent of those differences.
+
 The percentages describe controlled loads in the game. Real excavator performance and commercial recovery rates are outside the scope of this simulation.
 
 ## Platform coverage
@@ -41,7 +43,7 @@ The percentages describe controlled loads in the game. Real excavator performanc
 - **Windows** — Launched the extracted x64 download with Wine and Vulkan through MoltenVK on Apple silicon. The compatibility layer reported an unsupported unused URP decal-clear shader and a presentation timeout. The game initialized. Native Windows, Direct3D drivers and a broad range of GPUs still need testing.
 - **Linux** — Launched the extracted x64 tarball on Debian in a virtual machine with x86 translation and software rendering. Captured the title and opening river shift. This is a functional smoke test.
 - **Android** — Verified the APK signature. On an ARM64 Android API 36 emulator, finished an opening week, bought and drove the ATV, installed the updated package over it and resumed in week two. Performance on physical devices remains unmeasured.
-- **iOS** — Built the ARM64 device app from the extracted Xcode project. Ran the simulator package with an iPhone 17 Pro simulator and exercised the depot, inspection bay, workshop, crew board, map, ledger and settings with touch input. The device build is unsigned. No physical iPhone or iPad test was performed.
+- **iOS** — Compiled both SDKs from the Unity exports. Rebuilt the device app and Simulator app from the extracted player-only Xcode project and compared their complete Data folders with the original builds. Ran the simulator package with an iPhone 17 Pro simulator and exercised the depot, inspection bay, workshop, crew board, map, ledger and settings with touch input. The device build is unsigned. No physical iPhone or iPad test was performed.
 - **Web** — Exercised a Chromium player with keyboard, mouse and emulated touch. Checked a weekly weigh-in, browsing and rotating equipment, manual washing, the plant valve and a career backup transfer. The marketing site was tested at 14 viewport sizes, including keyboard navigation, all equipment entries, all photographs, trailer playback and the caption track.
 
 All eight download files were checked against the SHA-256 manifest. The packaging test opens all player archives, checks the expected executable or Xcode project, compares the included notices and validates the WebAssembly and data headers. This version is a preview built with a beta editor.

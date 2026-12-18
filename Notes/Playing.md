@@ -15,7 +15,9 @@ Select a file for your computer or phone from the [release](https://github.com/n
 | Linux x64 | Run `tar -xzf Silt-and-Steel-Linux-x64.tar.gz` and then `"./Silt and Steel/SiltAndSteel.x86_64"`. Keep the extracted files together. |
 | Android ARM64 | **Android-arm64.apk** is a test build. Use the system package installer on a compatible device or `adb install -r Silt-and-Steel-Android-arm64.apk` on your development device. Export your career before changing signing keys or uninstalling. |
 | iPhone or iPad | Play in the browser or extract **iOS-Xcode.zip** on a Mac. Open `iOS/Unity-iPhone.xcodeproj`. Choose your development team and signing profile under **Signing & Capabilities**, set an available bundle identifier, select your connected device and run the **Unity-iPhone** scheme. See [Apple’s device instructions](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices). |
-| iOS Simulator | Extract **iOS-Simulator-arm64.zip** on an Apple silicon Mac with Xcode. Boot an iPhone simulator and drag **SiltSteel.app** onto it, or run `xcrun simctl install booted SiltSteel.app` followed by `xcrun simctl launch booted com.nearbycoder.siltandsteel`. |
+| iOS Simulator | Pick a simulator destination in the same Xcode project, or extract **iOS-Simulator-arm64.zip** on an Apple silicon Mac with Xcode. Boot an iPhone simulator and drag **SiltSteel.app** onto it, or run `xcrun simctl install booted SiltSteel.app` followed by `xcrun simctl launch booted com.nearbycoder.siltandsteel`. |
+
+The Xcode package includes a compiled copy of the game for each Apple SDK. You can select your own team or a simulator destination without a local copy of Unity. Changes to gameplay and assets require a [full build from the source](Building.md).
 
 The desktop builds do not carry publisher certificates. The Android build uses a test key. **iOS-unsigned.ipa** is a compiled device payload for a signing workflow. It cannot be installed directly on a stock phone. The simulator app runs only in Simulator.
 

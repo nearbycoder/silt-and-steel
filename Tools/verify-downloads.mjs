@@ -24,7 +24,11 @@ const contents={
     'Windows-x64.zip':['Silt and Steel/SiltAndSteel.exe','Silt and Steel/UnityPlayer.dll','Silt and Steel/Managed/Assembly-CSharp.dll'],
     'Linux-x64.tar.gz':['Silt and Steel/SiltAndSteel.x86_64','Silt and Steel/UnityPlayer.so'],
     'Android-arm64.apk':['AndroidManifest.xml','lib/arm64-v8a/libunity.so','classes.dex'],
-    'iOS-Xcode.zip':['iOS/Unity-iPhone.xcodeproj/project.pbxproj','iOS/Info.plist','iOS/Classes/UnityAppController.mm'],
+    'iOS-Xcode.zip':['iOS/Unity-iPhone.xcodeproj/project.pbxproj','iOS/Info.plist','iOS/main.m',
+        'iOS/Unity-iPhone.xcodeproj/xcshareddata/xcschemes/Unity-iPhone.xcscheme',
+        'iOS/Runtime/iphoneos/UnityFramework.framework/UnityFramework',
+        'iOS/Runtime/iphonesimulator/UnityFramework.framework/UnityFramework',
+        'iOS/Shared/resources.assets','iOS/Shared/Raw/Notices.txt'],
     'iOS-unsigned.ipa':['Payload/SiltSteel.app/Info.plist','Payload/SiltSteel.app/SiltSteel'],
     'iOS-Simulator-arm64.zip':['SiltSteel.app/Info.plist','SiltSteel.app/SiltSteel'],
     'Trailer-1080p.mp4':[]
@@ -47,7 +51,7 @@ for (const line of lines) {
         assert.equal(notice.length,1,'Missing player notices in '+name);
         const bundled=execFileSync(tgz?'tar':'unzip',[tgz?'-xOzf':'-p',file,notice[0]]);
         assert.deepEqual(bundled,notices,'Notices mismatch in '+name);
-        const bad=files.filter(x=>/BackUpThisFolder|ButDontShip|\.dSYM\/|\/xcuserdata\/|__MACOSX|(^|\/)\.\.(\/|$)|^\//i.test(x));
+        const bad=files.filter(x=>/BackUpThisFolder|ButDontShip|Il2CppOutputProject|\.dSYM\/|\/xcuserdata\/|__MACOSX|(^|\/)\.\.(\/|$)|^\//i.test(x));
         assert.equal(bad.length,0,'Unexpected '+bad.slice(0,4).join(', '));
     }
     console.log('Verified',name,fs.statSync(file).size);

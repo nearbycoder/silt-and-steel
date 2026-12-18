@@ -1,0 +1,24 @@
+Silt & Steel
+Gameplay trailer · 60 seconds
+
+An instrumental score builds from a bass note and plucked strings to a full rhythm. There is no spoken dialogue.
+
+Opening
+Stones spill from a steel bucket. The camera rises over a winding river and pine-covered hills below snowy peaks. A title reads “Gannet Basin”.
+
+At the water’s edge
+“One pan.” A miner kneels in the shallows and tips a green pan, leaving scattered flecks of gold. In first-person view the player rocks the pan, washes off the gravel and checks the remaining flakes. A shovel feeds a wooden sluice. At the weigh-in, the daily gold chart fills in beside a digital scale.
+
+Across the valley
+An ATV kicks up dust. A pickup crosses a timber bridge. The title reads “20 km² to explore”. A paper map marks the claims and sample lines. On the crew board, personnel cards show occupations, experience and assignments. Eight workers gather in the yard. The title reads “Hire your crew”.
+
+At the cut
+The supply depot offers a loader, a wash plant, a pickup and a new claim. “Bring in the iron.” A tracked excavator raises a full bucket. Inside the cab, the player times a pass. Rocks land on the hopper grate, water sprays across a vibrating deck and a wash drum turns. A haul truck tips its load. An orange shovel swings across the cut. “16 claims. 64 cuts.” The camera pulls back to show the working mine.
+
+Clean-up
+Gold pours into the dish on a scale. “Seven days. One weigh-in.” A lone miner pans beside the Alder Bend sign at dusk.
+
+Title
+The excavator keeps working behind the Silt & Steel wordmark. “Play free in your browser.” The final chord fades.
+
+https://nearbycoder.github.io/silt-and-steel/

@@ -1,0 +1,31 @@
+# Unity uses asset GUIDs in the text scene and project files. Keep them diffable.
+*.cs text eol=lf
+*.hlsl text eol=lf
+*.shader text eol=lf
+*.unity text eol=lf
+*.asset text eol=lf
+*.meta text eol=lf
+*.sh text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.js text eol=lf
+*.jslib text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.csv text eol=lf
+*.blend binary
+*.bytes binary
+*.jpg binary
+*.mp4 binary
+*.png binary
+*.ttf binary
+*.unityweb binary
+*.wav binary
+*.webp binary
+docs/play/Build/** linguist-generated=true
+docs/fleet.js linguist-generated=true
+Game/Assets/Resources/Art/*.json linguist-generated=true
+Art/Baku/Negative.json linguist-generated=true
+Game/Assets/Resources/**.meta linguist-generated=true

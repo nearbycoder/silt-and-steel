@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161b1a">
+<title>Silt &amp; Steel · Play in Gannet Basin</title>
+<meta name="description" content="Work your first gold claim. Start with a steel pan, build a crew, and bring the week's cut to the scales.">
+<link rel="icon" href="../media/mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../media/Wordmark.webp">
+<link rel="stylesheet" href="yard.css">
+</head>
+<body>
+<main id="basin">
+  <canvas id="claim" tabindex="0" aria-label="Silt and Steel. Press Enter to start or use the title menu. Press H in the field for the manual and Z for fullscreen."></canvas>
+  <section id="loader" class="yard" aria-label="Loading the game">
+    <header><a href="../"><img src="../media/mark.svg" alt="" width="28" height="28"> Base camp</a>
+      <button type="button" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V3h6m8 0h6v6m0 6v6h-6m-8 0H2v-6"/></svg> <span>Fullscreen</span></button>
+    </header>
+    <div class="card">
+      <img class="wordmark" src="../media/Wordmark.webp" alt="Silt &amp; Steel">
+      <div class="status"><span id="phase" role="status">Opening Gannet Basin</span> <span id="value">0%</span></div>
+      <div id="meter" role="progressbar" aria-label="Game loading" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+      <p id="message">Your progress saves in this browser. Use Career files to take it with you.</p>
+      <a hidden class="retry" id="retry" href="./">Try again</a>
+    </div>
+    <footer><span>Gannet Basin &nbsp; / &nbsp; 01</span><span class="keys">Z &nbsp; Fullscreen</span><span>v0.9.0</span></footer>
+    <noscript><p>Turn on JavaScript to play here, or <a href="../#downloads">download the game</a>.</p></noscript>
+  </section>
+  <section class="turn yard" aria-label="Landscape required">
+    <div><img src="../media/mark.svg" alt="" width="66" height="66">
+    <h1>Turn to landscape</h1>
+    <p>The cab controls and claim map need a wider screen.</p>
+    <button type="button" class="expand"><span>Fullscreen</span></button>
+    <a href="../">Return to base camp</a></div>
+  </section>
+</main>
+<script defer src="start.js"></script>
+</body></html>

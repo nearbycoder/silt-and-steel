@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17201f">
+  <title>Silt &amp; Steel — A gold mining game in the Gannet Basin</title>
+  <meta name="description" content="Pan the shallows, buy your first ATV and work up to a full wash plant. A free single-player gold mining game with 16 claims and a weigh-in every seven days.">
+  <meta property="og:title" content="Silt &amp; Steel">
+  <meta property="og:description" content="One pan, 16 claims and seven days until the weigh-in. Play a full mining career for free.">
+  <meta property="og:url" content="https://nearbycoder.github.io/silt-and-steel/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://nearbycoder.github.io/silt-and-steel/media/cover.jpg">
+  <meta property="og:image:alt" content="Silt and Steel. A tracked excavator and wash plant on a riverbank in Gannet Basin.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://nearbycoder.github.io/silt-and-steel/">
+  <link rel="icon" type="image/svg+xml" href="media/mark.svg">
+  <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="media/Wordmark.webp" as="image">
+  <link rel="stylesheet" href="basin.css">
+  <script defer src="fleet.js"></script>
+  <script defer src="camp.js"></script>
+</head>
+<body id="top">
+<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-8-8 8 8-8 8"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path class="solid" d="M5 3v18l16-9Z"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16m0-16L4 20"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M12 2v13m-6-5 6 6 6-6M3 15v6h18v-6"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="movie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="solid" d="M10 7.6v8.8l7-4.4Z"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</svg>
+<a href="#play-now" class="skip">Skip to game</a>
+<header>
+  <div class="width mast">
+    <a class="badge" href="#top" aria-label="Silt and Steel home"><img src="media/mark.svg" alt="" width="46" height="46"><span>Gannet Basin</span></a>
+    <button class="square fold" aria-controls="sections" aria-expanded="false" aria-label="Open navigation"><svg><use href="#bars"/></svg></button>
+    <nav id="sections" aria-label="Main navigation">
+      <a href="#guide">Field guide</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#controls">Controls</a>
+      <a href="#downloads">Downloads</a>
+      <a class="source" href="https://github.com/nearbycoder/silt-and-steel">GitHub <svg><use href="#out"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="wordmark">
+  <div class="scene" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 840px)" srcset="media/intake-small.webp">
+      <img src="media/intake.webp" width="2304" height="1296" alt="" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="width welcome">
+    <div class="introduce">
+      <p class="kicker">Gold mining simulator</p>
+      <h1 id="wordmark"><img src="media/Wordmark.webp" width="1820" height="936" alt="Silt &amp; Steel"></h1>
+      <p class="deck">Pan for gold at Alder Bend. Hire a crew, run heavy machinery and weigh your haul every seven days.</p>
+      <div class="actions">
+        <a id="play-now" class="primary" href="play/"><svg><use href="#play"/></svg>Play in browser</a>
+        <a href="media/trailer.mp4" class="film-link" id="watch" aria-haspopup="dialog"><svg><use href="#movie"/></svg>Watch trailer <small>1:00</small></a>
+      </div>
+      <p class="conditions">Free <i></i> Single player <i></i> Saves on this device</p>
+    </div>
+    <div class="baseline">
+      <a href="#guide" class="to-guide"><svg><use href="#arrow"/></svg> Explore the claim</a>
+      <div class="scenes" role="group" aria-label="Game photographs">
+        <div class="readout" aria-live="polite"><strong id="scene-name">Drum 18 wash plant</strong><span><b id="which">01</b> / 03</span></div>
+        <button class="square back" data-view="-1" aria-label="Previous view"><svg><use href="#right"/></svg></button>
+        <button class="square" data-view="1" aria-label="Next view"><svg><use href="#right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="guide" class="paper">
+  <div class="width content">
+    <div class="rule-label"><img src="media/book.png" alt="" width="24" height="24">Field guide</div>
+    <h2>From the first pan to payday</h2>
+    <div class="guide-body">
+      <div class="tabs" aria-label="Chapters" role="tablist" aria-orientation="vertical" id="chapters">
+        <button id="chapter-1" role="tab" aria-selected="true" aria-controls="folio"><img src="media/pan.png" alt="">Work the river</button>
+        <button id="chapter-2" role="tab" aria-selected="false" aria-controls="folio" tabindex="-1"><img src="media/map.png" alt="">Find new ground</button>
+        <button id="chapter-3" role="tab" aria-selected="false" aria-controls="folio" tabindex="-1"><img src="media/crew.png" alt="">Hire your crew</button>
+        <button id="chapter-4" role="tab" aria-selected="false" aria-controls="folio" tabindex="-1"><img src="media/drill.png" alt="">Take the controls</button>
+        <button id="chapter-5" role="tab" aria-selected="false" aria-controls="folio" tabindex="-1"><img src="media/weigh.png" alt="">Weigh the gold</button>
+      </div>
+      <div role="tabpanel" id="folio" aria-labelledby="chapter-1">
+        <figure>
+          <button class="photo" id="enlarge" aria-haspopup="dialog" aria-label="Enlarge game photograph">
+            <img id="print" src="media/wash.webp" loading="lazy" width="1536" height="864" alt="A miner in work clothes kneels in the river with a green pan.">
+            <span class="enlarge"><svg><use href="#expand"/></svg></span>
+          </button>
+          <figcaption>
+            <span id="footnote">Alder Bend · First wash</span>
+            <span class="spot">
+              <button class="square back" data-page="-1" aria-label="Previous photograph"><svg><use href="#right"/></svg></button>
+              <span id="photo-index" class="serial">1 / 3</span>
+              <button class="square" data-page="1" aria-label="Next photograph"><svg><use href="#right"/></svg></button>
+            </span>
+          </figcaption>
+        </figure>
+        <div class="copy">
+          <span id="folio-id" class="serial">01 / 05</span>
+          <h3 id="subject">Read the gravel</h3>
+          <p id="notes">Rock the pan to loosen the gravel, then tip the light stones over the lip. The dense flakes settle at the bottom. Wash by hand or time your passes with a tap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="equipment" class="workshop">
+  <div class="width content">
+    <div class="rule-label"><img src="media/spanner.png" alt="" width="24" height="24">Supply depot</div>
+    <h2>Choose your equipment</h2>
+    <p class="intro">Compare 40 pieces of equipment. Buy each line in order and certify cuts to unlock the next machine.</p>
+    <div class="bay">
+      <div role="group" aria-label="Type of equipment" class="shelf">
+        <button type="button" data-stock="Diggers" aria-pressed="true"><img src="media/drill.png" alt="">Excavation</button>
+        <button type="button" data-stock="Plants" aria-pressed="false"><img src="media/plant.png" alt="">Recovery</button>
+        <button type="button" data-stock="Rides" aria-pressed="false"><img src="media/truck.png" alt="">Travel</button>
+      </div>
+      <div class="bench">
+        <div class="exhibit">
+          <span class="serial" id="ref">DIG &nbsp;/&nbsp; 08 of 17</span>
+          <img id="model" src="media/fleet/Dig07.webp" alt="Tracked hydraulic excavator" width="600" height="416" loading="lazy">
+          <button class="square back" data-item="-1" aria-label="Previous model"><svg><use href="#right"/></svg></button>
+          <button class="square" data-item="1" aria-label="Next model"><svg><use href="#right"/></svg></button>
+        </div>
+        <div class="ticket">
+          <label for="models">Model</label>
+          <div class="select"><select id="models"><option>Wapiti 120</option></select><svg><use href="#right"/></svg></div>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="purpose">Tracked hydraulic excavator</p>
+            <dl>
+              <div><dt id="measure">Base capacity</dt><dd id="rating">8.7 m³/min</dd></div>
+              <div><dt>Cuts required</dt><dd id="certified">20</dd></div>
+              <div><dt>Unit price</dt><dd id="price">$11,600</dd></div>
+              <div><dt>Total through this model</dt><dd id="total">$29,791</dd></div>
+            </dl>
+          </div>
+          <p id="previous">Requires the Grouse 90</p>
+        </div>
+      </div>
+    </div>
+    <p class="legend">Base rates use one operator. Match your digging capacity to your wash plant to keep the stockpile from overflowing.</p>
+  </div>
+</section>
+<section id="controls" class="paper">
+  <div class="width content">
+    <div class="rule-label"><img src="media/axes.png" alt="" width="24" height="24">Operator’s manual</div>
+    <div class="manual">
+      <div>
+        <h2>On your first shift</h2>
+        <p>At Alder Bend, press <kbd>Space</kbd> or tap <b>Start panning</b>. Hit the green band on the next pass for more gold. Prefer to feel out each wash? Select <b>Wash by hand</b>.</p>
+        <p>Open the field manual with <kbd>H</kbd> at any time. Menus pause the clock. On phones, play in landscape.</p>
+      </div>
+      <div class="sheets">
+        <details open>
+          <summary>Getting around</summary>
+          <table><thead><tr><th>Action</th><th>Keyboard</th><th>Touch</th></tr></thead>
+            <tbody>
+              <tr><th>Walk or drive</th><td>WASD or arrows</td><td>Left stick</td></tr>
+              <tr><th>Work or interact</th><td>Space or E</td><td>Gold button</td></tr>
+              <tr><th>Stop work</th><td>X</td><td>Lower pause</td></tr>
+              <tr><th>Call or leave vehicle</th><td>V</td><td>Vehicles</td></tr>
+              <tr><th>Change view</th><td>Tab</td><td>Camera</td></tr>
+              <tr><th>Look around</th><td>Drag</td><td>Drag scenery</td></tr>
+              <tr><th>Zoom</th><td>Scroll</td><td>Pinch</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details>
+          <summary>Panning and heavy equipment</summary>
+          <table><thead><tr><th>Action</th><th>Keyboard</th><th>Touch</th></tr></thead><tbody>
+            <tr><th>Pan by hand</th><td>G, then A D W</td><td>Wash by hand, drag</td></tr>
+            <tr><th>Run hydraulics</th><td>G</td><td>Direct control</td></tr>
+            <tr><th>Lift and swing</th><td>WASD</td><td>Left stick</td></tr>
+            <tr><th>Reach and curl</th><td>I K and J L</td><td>Right stick</td></tr>
+            <tr><th>Change feed</th><td>F</td><td>Feed</td></tr>
+            <tr><th>Service machine</th><td>R</td><td>Machine panel</td></tr>
+            <tr><th>Wash plant</th><td>P</td><td>Log → Wash plant</td></tr>
+          </tbody></table>
+        </details>
+        <details>
+          <summary>Menus and career files</summary>
+          <table><thead><tr><th>Action</th><th>Keyboard</th><th>Touch</th></tr></thead><tbody>
+            <tr><th>Claims and routes</th><td>M</td><td>Map</td></tr>
+            <tr><th>Hire or assign</th><td>C</td><td>Crew</td></tr>
+            <tr><th>Supply depot</th><td>B</td><td>Supply</td></tr>
+            <tr><th>Shift log</th><td>J</td><td>Week</td></tr>
+            <tr><th>Pause</th><td>Esc</td><td>Top pause</td></tr>
+          </tbody></table>
+          <p>Choose <b>Career files</b> on the title screen. Your three careers save locally. Export a backup before clearing your browser data or changing devices. Production stops when you leave the game.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="yard" id="downloads">
+  <div class="width content">
+    <div class="rule-label"><svg><use href="#file"/></svg>Downloads <span>V0.9.0</span></div>
+    <div class="platforms">
+      <div>
+        <h2>Start a career</h2>
+        <p class="intro">Work 64 cuts across 16 claims in the Gannet Basin. You’ll need at least 12 hours of active shifts to restore the valley. Keep mining after the final weigh-in or start over in another save slot.</p>
+        <a class="primary" href="play/"><svg><use href="#play"/></svg>Play in browser</a>
+        <p class="filesize">WebGL 2 · About 89 MB</p>
+      </div>
+      <div class="releases">
+        <h3>Test builds</h3>
+        <a class="build" href="https://github.com/nearbycoder/silt-and-steel/releases/download/v0.9.0/Silt-and-Steel-Windows-x64.zip"><span>Windows</span> <small>x64 · ZIP</small><svg><use href="#file"/></svg></a>
+        <a class="build" href="https://github.com/nearbycoder/silt-and-steel/releases/download/v0.9.0/Silt-and-Steel-macOS-arm64.zip"><span>macOS</span> <small>Apple silicon · ZIP</small><svg><use href="#file"/></svg></a>
+        <a class="build" href="https://github.com/nearbycoder/silt-and-steel/releases/download/v0.9.0/Silt-and-Steel-Linux-x64.tar.gz"><span>Linux</span> <small>x64 · TAR.GZ</small><svg><use href="#file"/></svg></a>
+        <a class="build" href="https://github.com/nearbycoder/silt-and-steel/releases/download/v0.9.0/Silt-and-Steel-Android-arm64.apk"><span>Android</span> <small>ARM64 · Test APK</small><svg><use href="#file"/></svg></a>
+        <details>
+          <summary>iPhone &amp; iPad <small>Requires signing</small></summary>
+          <p>Use <a href="play/">the browser game</a> to play without installing. For a device build, open the project in Xcode and sign with your Apple development team. The unsigned IPA cannot be installed directly.</p>
+          <div class="ios">
+            <a href="https://github.com/nearbycoder/silt-and-steel/releases/download/v0.9.0/Silt-and-Steel-iOS-Xcode.zip">Xcode project</a>
+            <a href="https://github.com/nearbycoder/silt-and-steel/releases/download/v0.9.0/Silt-and-Steel-iOS-unsigned.ipa">Unsigned IPA</a>
+            <a href="https://github.com/nearbycoder/silt-and-steel/releases/download/v0.9.0/Silt-and-Steel-iOS-Simulator-arm64.zip">Simulator · ARM64</a>
+          </div>
+        </details>
+        <p class="small">These are preview builds. The desktop apps haven’t been notarized or signed with a publisher certificate. The Android package uses a test key.</p>
+        <a class="notes" href="https://github.com/nearbycoder/silt-and-steel/releases/tag/v0.9.0">Installation notes and checksums <svg><use href="#out"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="width colophon">
+    <a class="badge" href="#top"><img src="media/mark.svg" alt="" width="34" height="34"><span>Silt &amp; Steel</span></a>
+    <span>Made with Unity, Blender and Anomaly Baku</span>
+    <a href="https://github.com/nearbycoder/silt-and-steel/blob/main/Notes/Fieldwork.md">Field notes</a>
+    <a href="play/StreamingAssets/Notices.txt">Credits</a>
+    <a href="https://github.com/nearbycoder/silt-and-steel">Source code <svg><use href="#out"/></svg></a>
+  </div>
+</footer>
+<dialog id="theatre" aria-labelledby="feature">
+  <div class="frame">
+    <div class="bar"><h2 id="feature">Gameplay trailer</h2><button class="square dismiss" autofocus aria-label="Close viewer"><svg><use href="#x"/></svg></button></div>
+    <video id="trailer" hidden controls playsinline preload="none" aria-label="Silt and Steel gameplay trailer">
+      <track kind="captions" label="English" src="media/trailer.vtt" srclang="en">
+    </video>
+    <img id="big" hidden alt="">
+    <div class="bar" id="browse">
+      <button class="square back" data-page="-1" aria-label="Previous photograph"><svg><use href="#right"/></svg></button>
+      <span id="print-id" aria-live="polite" class="serial"></span>
+      <button class="square" data-page="1" aria-label="Next photograph"><svg><use href="#right"/></svg></button>
+    </div>
+    <div class="bar" id="film-links">
+      <a href="media/trailer.txt">Descriptive transcript</a>
+      <a href="https://github.com/nearbycoder/silt-and-steel/releases/download/v0.9.0/Silt-and-Steel-Trailer-1080p.mp4">Download 1080p <svg><use href="#file"/></svg></a>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

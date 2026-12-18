@@ -1,0 +1,47 @@
+# Verification record for version 0.9.0
+
+The campaign tests are automated. They describe the simulation, not a measured median playtime for human players. The [build guide](Building.md) gives the commands for repeating the tests.
+
+## Weekly clock
+
+The first four weeks have seven shifts of 19, 39, 64 and 83 seconds respectively. From week five each shift lasts 104 seconds. Only a weekly settlement can award a certificate. Sixty-four certificates therefore require at least 7 × (19 + 39 + 64 + 83 + 60 × 104) = **45,115 seconds** of active play, or **12 h 31 min 55 s**. Menu time is separate. Missed targets add weeks. A career keeps working after the closing sequence.
+
+| Accelerated desktop QA player | Shifts | Passes | Active game time | Elapsed test time |
+| --- | --- | --- | --- | --- |
+| [Full detail](Trials/Desktop.csv) | 448 | 5,008 | 12 h 31 min 55 s | 572.00 s |
+| [Reduced detail](Trials/Portable.csv) | 448 | 5,008 | 12 h 31 min 55 s | 420.38 s |
+
+These two runs used the game’s fixed simulation steps with the clock uncapped. Both completed at week 64. Each tour covered 86.523 km, 36 manual pans, 63 sets of three samples, all 16 historical photographs, 20 caches, 60 direct loads covering all 14 heavy machines, two stockpile runs and a complete career export. Each sale was tested against the same week restored from a sealed save. An early payout, a duplicate sale or a difference in net proceeds would fail the trial.
+
+[Balance](../Tools/Balance/Program.cs) separately ran 12 buying and work strategies across four profiles and three seeds. They finished in 64 to 66 weeks, between 12.532 and 12.936 active hours. The suite also checked 5,040 combinations of sluice settings and conservation of the stockpile and sealed gold.
+
+```sh
+node Tools/trial.mjs check Notes/Trials/Desktop.csv Notes/Trials/Portable.csv
+```
+
+## Machine and environment checks
+
+| Test | Observed result |
+| --- | --- |
+| Blender fit checks | 3,429 motion samples, 42,977 part pairs and 4,101 detailed mesh tests. No detected strikes. |
+| Unity layout and swing checks | 167 yard configurations and 1,037 moving poses passed at each detail level. |
+| Routes | 560 routes covering 687.46 km and 162 bridge crossings. No blocked test route. The road network itself is 33.44 km. |
+| Hand pan | 24 cases at each detail setting including assisted motion and intentional spills. |
+| Full-detail delivery | Across 14 heavy machines, direct cycles delivered at least 87.9%. Aligned assisted cycles delivered at least 93.5%. A 31° aiming error delivered at most 27.5%. |
+| Reduced-detail delivery | Corresponding figures were 91.1%, 97.0% and 24.9%. |
+| Mesh pack | 131 models, 1,015 nodes, 2,340,216 vertices and 2,296,552 triangles in the source pack. The player uses view culling and a separate distance pack. |
+| Audio | The C# web decoder reproduced all 12,187,241 PCM samples from 37 sounds. |
+| Film | Baku verified both masters at 1,440 frames, 24 fps, zero black frames and zero audio lag samples. The mix measured −16.05 LUFS integrated and −2.18 dBTP. |
+
+The percentages describe controlled loads in the game. Real excavator performance and commercial recovery rates are outside the scope of this simulation.
+
+## Platform coverage
+
+- **macOS** — Opened the extracted Apple silicon player on Metal. Verified its ad hoc code signature. Also built a QA player from a clean export of the source.
+- **Windows** — Launched the extracted x64 download with Wine and Vulkan through MoltenVK on Apple silicon. The compatibility layer reported an unsupported unused URP decal-clear shader and a presentation timeout. The game initialized. Native Windows, Direct3D drivers and a broad range of GPUs still need testing.
+- **Linux** — Launched the extracted x64 tarball on Debian in a virtual machine with x86 translation and software rendering. Captured the title and opening river shift. This is a functional smoke test.
+- **Android** — Verified the APK signature. On an ARM64 Android API 36 emulator, finished an opening week, bought and drove the ATV, installed the updated package over it and resumed in week two. Performance on physical devices remains unmeasured.
+- **iOS** — Built the ARM64 device app from the extracted Xcode project. Ran the simulator package with an iPhone 17 Pro simulator and exercised the depot, inspection bay, workshop, crew board, map, ledger and settings with touch input. The device build is unsigned. No physical iPhone or iPad test was performed.
+- **Web** — Exercised a Chromium player with keyboard, mouse and emulated touch. Checked a weekly weigh-in, browsing and rotating equipment, manual washing, the plant valve and a career backup transfer. The marketing site was tested at 14 viewport sizes, including keyboard navigation, all equipment entries, all photographs, trailer playback and the caption track.
+
+All eight download files were checked against the SHA-256 manifest. The packaging test opens all player archives, checks the expected executable or Xcode project, compares the included notices and validates the WebAssembly and data headers. This version is a preview built with a beta editor.

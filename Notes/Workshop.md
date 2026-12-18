@@ -65,6 +65,17 @@ node Tools/Web/presskit.mjs Builds/Studio/press
 
 [The album negatives](../Art/Brand/plates.cjs) use the same still camera with a 3∶2 frame. The catalog generator reads [Basin.cs](../Game/Assets/Scripts/Simulation/Basin.cs) for prices, requirements and machine descriptions.
 
+The [illustrated controls](https://nearbycoder.github.io/silt-and-steel/#learn-pan) use a second set of 13 exposures. The [shot list](../Art/Brand/controls.cjs) selects specific stages from the in-game pan and hydraulic controls. Each stage uses the same motion and loose gravel simulation as the player. With the QA player above and `cwebp` on your path, run these commands from the project root.
+
+```sh
+mkdir -p Builds/Studio/controls
+node Art/Brand/controls.cjs plan Builds/Studio/controls.json
+"$PLAYER" -screen-fullscreen 0 -screen-width 1280 -screen-height 720 \
+  -still "$PWD/Builds/Studio/controls" -angles "$PWD/Builds/Studio/controls.json" \
+  -logFile "$PWD/Builds/Studio/controls/player.log"
+node Art/Brand/controls.cjs pack Builds/Studio/controls
+```
+
 ## Trailer
 
 The film uses the same world, people, machinery and materials as the game. The Unity player evaluates Baku’s [negative](../Art/Baku/Negative.json) at 24 frames per second. It writes 1,440 numbered images, starting with `frame_0001.png`. Use a **new** project directory for an independent cut. The following commands continue in the same shell as the capture example.

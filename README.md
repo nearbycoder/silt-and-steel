@@ -15,7 +15,7 @@ Silt & Steel is a single-player placer mining game. Each week you work a cut, fi
 3. Weigh in and bank the proceeds. The Trail 250 costs $79. The gravel shovel and stream sluice let you move and wash more pay dirt at camp.
 4. Use **Map** to route to survey flags. Compare the samples in the core log. Each claim has four cuts. Buy the next permit at the supply depot when it opens.
 
-**H** opens the illustrated field manual. On a phone, play in landscape. See [controls and installation](Notes/Playing.md) for manual hydraulics, the plant and transferring a save.
+**H** opens the field manual. On a phone, play in landscape. Follow the photo guides for the [hand pan](https://nearbycoder.github.io/silt-and-steel/#learn-pan), [excavator](https://nearbycoder.github.io/silt-and-steel/#learn-excavator) and [wheel loader](https://nearbycoder.github.io/silt-and-steel/#learn-loader). See [controls and installation](Notes/Playing.md) for the wash plant, platform setup and transferring a save.
 
 | At the creek | On the controls |
 | --- | --- |

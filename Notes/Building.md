@@ -107,7 +107,9 @@ node Tools/Web/career.cjs webkit
 node Tools/Web/career.cjs firefox
 ```
 
-Pass the player URL as a second argument to test another deployment of this game. Set `SILT_BROWSER` to use a specific executable, or `SILT_HEADED=1` to show the test browser. An isolated Linux environment with Xvfb and Mesa can run the Firefox test when the host lacks a suitable browser profile.
+Run `node Tools/Web/controls.cjs chromium` or `node Tools/Web/controls.cjs webkit` to check the illustrated controls at 21 viewport sizes. This script tests the marketing site without fetching the player or trailer.
+
+To check another deployment, pass its player URL as the second argument to `career.cjs` or its site URL to `controls.cjs`. Set `SILT_BROWSER` to use a specific executable, or `SILT_HEADED=1` to show the test browser. An isolated Linux environment with Xvfb and Mesa can run the Firefox test when the host lacks a suitable browser profile.
 
 ## Package downloads
 

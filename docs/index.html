@@ -18,8 +18,10 @@
   <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="media/Wordmark.webp" as="image">
   <link rel="stylesheet" href="basin.css">
+  <link rel="stylesheet" href="controls.css">
   <script defer src="fleet.js"></script>
   <script defer src="camp.js"></script>
+  <script defer src="controls.js"></script>
 </head>
 <body id="top">
 <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -157,6 +159,11 @@
         <h2>On your first shift</h2>
         <p>At Alder Bend, press <kbd>Space</kbd> or tap <b>Start panning</b>. Hit the green band on the next pass for more gold. Prefer to feel out each wash? Select <b>Wash by hand</b>.</p>
         <p>Open the field manual with <kbd>H</kbd> at any time. Menus pause the clock. On phones, play in landscape.</p>
+        <a id="learn" class="learn" href="https://github.com/nearbycoder/silt-and-steel/blob/main/Notes/Playing.md#controls" aria-haspopup="dialog">
+          <img src="media/book.png" alt="" width="28" height="28">
+          <span>Step-by-step controls</span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
       </div>
       <div class="sheets">
         <details open>
@@ -166,7 +173,7 @@
               <tr><th>Walk or drive</th><td>WASD or arrows</td><td>Left stick</td></tr>
               <tr><th>Work or interact</th><td>Space or E</td><td>Gold button</td></tr>
               <tr><th>Stop work</th><td>X</td><td>Lower pause</td></tr>
-              <tr><th>Call or leave vehicle</th><td>V</td><td>Vehicles</td></tr>
+              <tr><th>Call or leave vehicle</th><td>V</td><td>Drive or Dismount</td></tr>
               <tr><th>Change view</th><td>Tab</td><td>Camera</td></tr>
               <tr><th>Look around</th><td>Drag</td><td>Drag scenery</td></tr>
               <tr><th>Zoom</th><td>Scroll</td><td>Pinch</td></tr>
@@ -191,7 +198,7 @@
             <tr><th>Claims and routes</th><td>M</td><td>Map</td></tr>
             <tr><th>Hire or assign</th><td>C</td><td>Crew</td></tr>
             <tr><th>Supply depot</th><td>B</td><td>Supply</td></tr>
-            <tr><th>Shift log</th><td>J</td><td>Week</td></tr>
+            <tr><th>Shift log</th><td>J outside direct control</td><td>Week or Log</td></tr>
             <tr><th>Pause</th><td>Esc</td><td>Top pause</td></tr>
           </tbody></table>
           <p>Choose <b>Career files</b> on the title screen. Your three careers save locally. Export a backup before clearing your browser data or changing devices. Production stops when you leave the game.</p>
@@ -241,6 +248,48 @@
     <a href="https://github.com/nearbycoder/silt-and-steel">Source code <svg><use href="#out"/></svg></a>
   </div>
 </footer>
+<dialog id="lesson" aria-label="Illustrated game controls">
+  <div class="binder">
+    <div class="lesson-top">
+      <h2><img src="media/book.png" alt="" width="26" height="26">Operator’s manual</h2>
+      <div class="lessons" role="group" aria-label="Choose equipment">
+        <button data-lesson="pan" aria-pressed="true">Hand pan</button>
+        <button data-lesson="excavator" aria-pressed="false">Excavator</button>
+        <button data-lesson="loader" aria-pressed="false">Loader</button>
+      </div>
+      <button class="square shut" aria-label="Close operator’s manual"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div class="spread">
+      <div class="prints">
+        <figure>
+          <img id="procedure" width="1280" height="720" alt="">
+          <figcaption class="serial" id="station"></figcaption>
+        </figure>
+        <div class="sequence" role="group" aria-label="Choose a step"></div>
+      </div>
+      <div class="leaf paper" aria-live="polite" aria-atomic="true">
+        <div class="serial" id="count"></div>
+        <h3 id="instruction"></h3>
+        <p id="method"></p>
+        <div class="input-guide">
+          <div class="key-line">
+            <svg class="keys-icon" aria-hidden="true" viewBox="0 0 32 24"><rect x="1.5" y="4" width="29" height="17" rx="2"/><path d="M6 9h1m5 0h1m5 0h1m5 0h1M6 13h1m5 0h1m5 0h1m5 0h1M11 17h10"/></svg>
+            <div><b class="serial">Keyboard</b><span id="keys"></span></div>
+          </div>
+          <div class="swipe-line">
+            <div class="stick-face" aria-hidden="true"><img src="media/hand.png" width="26" height="26" alt=""><svg viewBox="0 0 32 32"><path d="M16 25V7m-7 7 7-7 7 7"/></svg></div>
+            <div><b class="serial">Touch</b><span id="gesture"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-bottom">
+      <button class="square back prev" aria-label="Previous step"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      <span id="tip"></span>
+      <button id="advance"><span>Next step</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</dialog>
 <dialog id="theatre" aria-labelledby="feature">
   <div class="frame">
     <div class="bar"><h2 id="feature">Gameplay trailer</h2><button class="square dismiss" autofocus aria-label="Close viewer"><svg><use href="#x"/></svg></button></div>

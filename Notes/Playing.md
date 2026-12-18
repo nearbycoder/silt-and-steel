@@ -31,6 +31,8 @@ The first seven shifts take 2 minutes and 13 seconds of active time. Bank the pr
 
 ## Controls
 
+The [hand pan](https://nearbycoder.github.io/silt-and-steel/#learn-pan), [excavator](https://nearbycoder.github.io/silt-and-steel/#learn-excavator) and [loader](https://nearbycoder.github.io/silt-and-steel/#learn-loader) photo guides show each stroke. Select a picture, use the arrow keys or swipe the large photograph to advance.
+
 | Action | Keyboard or mouse | Touch |
 | --- | --- | --- |
 | Start, time a load or interact | Space or E | Gold button |
@@ -47,7 +49,17 @@ The first seven shifts take 2 minutes and 13 seconds of active time. Bank the pr
 | Change feed, service | F, R | Feed, machine panel |
 | Wash plant | P | Shift log → Wash plant |
 | Supply, crew, map | B, C, M | Bottom toolbar |
-| Shift log, field manual | J, H | Week, help |
+| Shift log, field manual | J outside direct control, H | Week or Log, help |
+
+### Your first bucket
+
+Start the rig. Press **G** or tap **Direct control**. The left stick handles lift and swing. The right stick handles reach and curl. You can press **Space** or tap the gold button to guide one stroke and take over again for the next one.
+
+1. **Curl.** Hold **J** briefly at the pile. A load weight appears.
+2. **Lift.** Hold **W**. On an excavator, hold **I** at the same time to reach out. The loader’s reach is fixed.
+3. **Swing.** Use **A** to swing left. Correct with **D**. Keep the bucket curled. Center the dot on the hopper and line up the height bar. Both turn green when the bin guide reads **Aligned**.
+4. **Tip.** Hold **L** and let the gravel fall. The percentage in the bin counts the load that made it across. The first loads on a new bench may move barren cover without washing any pay gravel.
+5. **Return.** Tap **Return to cut** for a guided reset. To return by hand, swing right with **D**, curl back to level with **J**, then lower with **S**. Use **K** to bring in the excavator stick.
 
 ## Running the cut
 

@@ -56,8 +56,14 @@ The percentages describe controlled loads in the game. Real excavator performanc
 | WebKit 27.2 | macOS, Playwright | Passed |
 | Firefox 162.0.1 | Debian 13 virtual machine, Xvfb and Mesa | Passed |
 
+In a separate public Chrome playthrough, the QA player supplied a week 64 checkpoint from the clean source tour. The checkpoint had 63 certificates and placed the player at Alder Bend. The browser ran all seven shifts of the last week at normal speed, including a 5.31 km drive to Crown Divide and a two-stick load with the Continental. Keyboard input alone brought the bucket back to the pile. The bin caught 89% of the load. Separate tests of the local web build covered the Pika 28 and Grouse 90 with the same controls.
+
+The final weigh-in was reloaded before payment. Both copies showed 25.602 kg and a net $1,953,435.86. Gross sales less crew shares and expenses matched that amount to the cent. The browser played the closing sequence and returned to mining. A fresh export after the next reload showed 64 unique certificates, two more loads on day one of week 65 and the balance from that one sale. Replaying the ending from the claim book preserved the completed record.
+
 In Safari on the iPhone 17 Pro simulator, the portrait prompt cleared on rotation. The player washed by hand and used assisted panning, weighed 1.46 g at the end of day seven and banked $128.47. After buying the $79 Trail 250 and reloading, the save resumed in week two with $49.47 and the ATV. Steering, headlights and the map worked with touch controls.
 
-[The delivery check](../Tools/Web/published.mjs) read all 118 public site files and all nine release files without a GitHub login. The site content matched the checkout. The release manifest matched GitHub’s digest and all eight downloads matched the manifest. A second pass verified HTTP byte ranges on the large files.
+[The illustrated controls](../Tools/Web/controls.cjs) were checked at 21 viewport sizes in Chromium and WebKit, covering all 13 photographs, keyboard commands, taps and direct links. The gallery loads its photos on demand.
+
+[The delivery check](../Tools/Web/published.mjs) read the entire public site and all nine release files without a GitHub login. The site content matched the checkout. The release manifest matched GitHub’s digest and all eight downloads matched the manifest. A second pass verified HTTP byte ranges on the large files.
 
 The local packaging test opens all player archives, checks the expected executable or Xcode project, compares the included notices and validates the WebAssembly and data headers. This version is a preview built with a beta editor.

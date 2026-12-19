@@ -28,7 +28,7 @@ Silt & Steel is a single-player placer mining game. Each week you work a cut, fi
 - **Grow the operation.** Hire 12 specialists. Choose from 17 digging tiers, 17 recovery tiers and six ways to get around, including your starting gear and walking. Buy 181 levels of workshop improvements.
 - **Operate the bucket.** Lift, reach, swing and curl with two sticks. A moving bucket, physical rocks and a finer granular stream determine how much of a load reaches the hopper. Spillage costs production. Switch to assisted cycles when you want to focus on the crew.
 - **Run the plant.** Strip cover, stockpile gravel, tune the feed and water, and watch for tailings loss. The crew can keep working while you survey.
-- **Keep a record.** Review past weigh-ins, find old sites and build a field album. The fastest possible campaign takes 12 hours, 31 minutes and 55 seconds of active shifts. Time spent in menus, extra weeks and time away from the game are separate.
+- **Keep a record.** Review past weigh-ins, find old sites and build a field album. The minimum campaign takes 12 hours, 31 minutes and 55 seconds of active shifts. [Two real-time automated runs](Notes/Checks.md#real-time-trials) finished in that time. Menus pause the clock and missed targets add weeks.
 
 ## Make a build
 

@@ -6,16 +6,36 @@ The campaign tests are automated. A typical playtime for human players has yet t
 
 The first four weeks have seven shifts of 19, 39, 64 and 83 seconds respectively. From week five each shift lasts 104 seconds. Only a weekly settlement can award a certificate. Sixty-four certificates therefore require at least 7 × (19 + 39 + 64 + 83 + 60 × 104) = **45,115 seconds** of active play, or **12 h 31 min 55 s**. Menu time is separate. Missed targets add weeks. A career keeps working after the closing sequence.
 
+### Real-time trials
+
+Two automated careers completed their 64th weigh-in while running at normal speed on an Apple silicon Mac. Both ran without graphics in standalone Unity test players. “Reduced detail” uses the smaller simulation budget on that same computer. It does not measure phone performance or battery life.
+
+| Real-time player | Shifts | Passes | Active game time | Elapsed test time |
+| --- | --- | --- | --- | --- |
+| [Full detail](Trials/Realtime-Desktop.csv) | 448 | 5,008 | 12 h 31 min 55 s | 45,115.11 s |
+| [Reduced detail](Trials/Realtime-Portable.csv) | 448 | 5,008 | 12 h 31 min 55 s | 45,115.02 s |
+
+[Trial.cs](../Game/Assets/Scripts/Trial.cs) runs the fixed 60 Hz simulation against a monotonic stopwatch. The timer starts after initialization. Each CSV row records the settlement before buying the next week’s equipment. All 128 rows matched the original Unity logs. The difference between the scheduled close and the recorded settlement ranged from 0.00 to 0.20 seconds. Neither run paid early.
+
+The two development players started before final art, dashboard and audio adjustments. Their simulation rules, save checks, hydraulics, gravel, pan and campaign drivers match the release source byte for byte. The final assets and a fresh build of the source were checked separately.
+
+### Accelerated trials
+
 | Accelerated desktop QA player | Shifts | Passes | Active game time | Elapsed test time |
 | --- | --- | --- | --- | --- |
 | [Full detail](Trials/Desktop.csv) | 448 | 5,008 | 12 h 31 min 55 s | 572.00 s |
 | [Reduced detail](Trials/Portable.csv) | 448 | 5,008 | 12 h 31 min 55 s | 420.38 s |
 
-These two runs used the game’s fixed simulation steps with the clock uncapped. Both completed at week 64. Each tour covered 86.523 km, 36 manual pans, 63 sets of three samples, all 16 historical photographs, 20 caches, 60 direct loads covering all 14 heavy machines, two stockpile runs and a complete career export. Each sale was tested against the same week restored from a sealed save. An early payout, a duplicate sale or a difference in net proceeds would fail the trial.
+The accelerated players advanced the same fixed simulation steps with the clock uncapped. Both completed at week 64.
+
+### Campaign coverage
+
+All four [tours](../Game/Assets/Scripts/TourTrial.cs) covered 86.523 km, 36 hands-on pans, 63 sets of three samples, all 16 historical photographs, 20 caches, 60 loads across all 14 heavy machines and two stockpile runs. The driver used the in-game stroke assistance in hand-wash and direct-control modes. Each sale was compared with the same week restored from a sealed save. An early payout, a duplicate sale or a difference in net proceeds would fail the trial. The final career was exported and reloaded with every certificate intact.
 
 [Balance](../Tools/Balance/Program.cs) separately ran 12 buying and work strategies across four profiles and three seeds. They finished in 64 to 66 weeks, between 12.532 and 12.936 active hours. The suite also checked 5,040 combinations of sluice settings and conservation of the stockpile and sealed gold.
 
 ```sh
+node Tools/trial.mjs check Notes/Trials/Realtime-Desktop.csv Notes/Trials/Realtime-Portable.csv --real
 node Tools/trial.mjs check Notes/Trials/Desktop.csv Notes/Trials/Portable.csv
 ```
 
@@ -33,7 +53,7 @@ node Tools/trial.mjs check Notes/Trials/Desktop.csv Notes/Trials/Portable.csv
 | Audio | The C# web decoder reproduced all 12,187,241 PCM samples from 37 sounds. |
 | Film | Baku verified both masters at 1,440 frames, 24 fps, zero black frames and zero audio lag samples. The mix measured −16.05 LUFS integrated and −2.18 dBTP. |
 
-The clean build repeated the full-detail tour in 539 seconds of elapsed test time. It completed all 64 weeks in 45,115 active seconds. In that run the total recovered was 718,519.400 g, compared with 717,526.880 g in the first full-detail test. Physical load delivery can vary a little between runs. Timing, the seven-day payout gate and save checks are independent of those differences.
+The clean build repeated the accelerated full-detail tour in 539 seconds of elapsed test time. It completed all 64 weeks in 45,115 active seconds. In that run the total recovered was 718,519.400 g, compared with 717,526.880 g in the first full-detail test. Physical load delivery can vary a little between runs. Timing, the seven-day payout gate and save checks are independent of those differences.
 
 The percentages describe controlled loads in the game. Real excavator performance and commercial recovery rates are outside the scope of this simulation.
 
@@ -64,6 +84,6 @@ In Safari on the iPhone 17 Pro simulator, the portrait prompt cleared on rotatio
 
 [The illustrated controls](../Tools/Web/controls.cjs) were checked at 21 viewport sizes in Chromium and WebKit, covering all 13 photographs, keyboard commands, taps and direct links. The gallery loads its photos on demand.
 
-[The delivery check](../Tools/Web/published.mjs) read the entire public site and all nine release files without a GitHub login. The site content matched the checkout. The release manifest matched GitHub’s digest and all eight downloads matched the manifest. A second pass verified HTTP byte ranges on the large files.
+[The delivery check](../Tools/Web/published.mjs) read all 134 public site files and all nine release files without a GitHub login. The site content matched the checkout. The release manifest matched GitHub’s digest and all eight downloads matched the manifest. A second pass verified HTTP byte ranges on the large files.
 
 The local packaging test opens all player archives, checks the expected executable or Xcode project, compares the included notices and validates the WebAssembly and data headers. This version is a preview built with a beta editor.
